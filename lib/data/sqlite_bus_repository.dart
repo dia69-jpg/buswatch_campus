@@ -106,4 +106,29 @@ class SqliteBusRepository implements BusRepository {
       );
     }).toList();
   }
+
+  @override
+  Future<int> insertReport({
+    required int lineId,
+    required int stopId,
+    required String status,
+    required int crowdLevel,
+    required DateTime createdAt,
+  }) async {
+    if (!ReportStatus.all.contains(status)) {
+      throw ArgumentError.value(status, 'status', 'Invalid report status');
+    }
+    if (crowdLevel < 1 || crowdLevel > 3) {
+      throw ArgumentError.value(crowdLevel, 'crowdLevel', 'Must be 1..3');
+    }
+
+    final db = await _dbHelper.database;
+    return db.insert('reports', {
+      'line_id': lineId,
+      'stop_id': stopId,
+      'status': status,
+      'crowd_level': crowdLevel,
+      'created_at': createdAt.toIso8601String(),
+    });
+  }
 }

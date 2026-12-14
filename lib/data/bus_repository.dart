@@ -21,4 +21,14 @@ abstract class BusRepository {
 
   /// The most recent reports (all lines), newest first.
   Future<List<ReportDetails>> getLatestReports({int limit = 5});
+
+  /// Saves a new report and returns its generated id.
+  /// [createdAt] should come from `DateTime.now()` (stored as ISO-8601).
+  Future<int> insertReport({
+    required int lineId,
+    required int stopId,
+    required String status,
+    required int crowdLevel,
+    required DateTime createdAt,
+  });
 }
