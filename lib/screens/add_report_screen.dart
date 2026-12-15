@@ -124,87 +124,89 @@ class _AddReportScreenState extends State<AddReportScreen> {
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                DropdownButtonFormField<int>(
-                  initialValue: _lineId,
-                  decoration: const InputDecoration(
-                    labelText: 'Ligne',
-                    border: OutlineInputBorder(),
-                  ),
-                  items: [
-                    for (final l in _lines)
-                      DropdownMenuItem(
-                        value: l.id,
-                        child: Text('${l.code} — ${l.name}',
-                            overflow: TextOverflow.ellipsis),
-                      ),
-                  ],
-                  onChanged: _selectLine,
-                ),
-                const SizedBox(height: 16),
-                DropdownButtonFormField<int>(
-                  key: ValueKey('stops-$_lineId'),
-                  initialValue: _stopId,
-                  decoration: const InputDecoration(
-                    labelText: 'Arrêt',
-                    border: OutlineInputBorder(),
-                  ),
-                  items: [
-                    for (final s in _stops)
-                      DropdownMenuItem(
-                        value: s.id,
-                        child: Text('${s.stopOrder}. ${s.name}',
-                            overflow: TextOverflow.ellipsis),
-                      ),
-                  ],
-                  onChanged:
-                      _lineId == null ? null : (v) => setState(() => _stopId = v),
-                ),
-                const SizedBox(height: 24),
-                Text('État du bus',
-                    style: Theme.of(context).textTheme.titleSmall),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  children: [
-                    for (final s in ReportStatus.all)
-                      ChoiceChip(
-                        label: Text(_statusLabels[s] ?? s),
-                        selected: _status == s,
-                        onSelected: (_) => setState(() => _status = s),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 24),
-                Text('Affluence',
-                    style: Theme.of(context).textTheme.titleSmall),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  children: [
-                    for (final level in [1, 2, 3])
-                      ChoiceChip(
-                        label: Text(_crowdLabels[level]!),
-                        selected: _crowd == level,
-                        onSelected: (_) => setState(() => _crowd = level),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 32),
-                FilledButton.icon(
-                  onPressed: _submitting ? null : _submit,
-                  icon: _submitting
-                      ? const SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Icon(Icons.send),
-                  label: const Text('Envoyer le signalement'),
-                ),
-              ],
+        padding: const EdgeInsets.all(16),
+        children: [
+          DropdownButtonFormField<int>(
+            isExpanded: true,
+            initialValue: _lineId,
+            decoration: const InputDecoration(
+              labelText: 'Ligne',
+              border: OutlineInputBorder(),
             ),
+            items: [
+              for (final l in _lines)
+                DropdownMenuItem(
+                  value: l.id,
+                  child: Text('${l.code} — ${l.name}',
+                      overflow: TextOverflow.ellipsis),
+                ),
+            ],
+            onChanged: _selectLine,
+          ),
+          const SizedBox(height: 16),
+          DropdownButtonFormField<int>(
+            isExpanded: true,
+            key: ValueKey('stops-$_lineId'),
+            initialValue: _stopId,
+            decoration: const InputDecoration(
+              labelText: 'Arrêt',
+              border: OutlineInputBorder(),
+            ),
+            items: [
+              for (final s in _stops)
+                DropdownMenuItem(
+                  value: s.id,
+                  child: Text('${s.stopOrder}. ${s.name}',
+                      overflow: TextOverflow.ellipsis),
+                ),
+            ],
+            onChanged:
+            _lineId == null ? null : (v) => setState(() => _stopId = v),
+          ),
+          const SizedBox(height: 24),
+          Text('État du bus',
+              style: Theme.of(context).textTheme.titleSmall),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            children: [
+              for (final s in ReportStatus.all)
+                ChoiceChip(
+                  label: Text(_statusLabels[s] ?? s),
+                  selected: _status == s,
+                  onSelected: (_) => setState(() => _status = s),
+                ),
+            ],
+          ),
+          const SizedBox(height: 24),
+          Text('Affluence',
+              style: Theme.of(context).textTheme.titleSmall),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            children: [
+              for (final level in [1, 2, 3])
+                ChoiceChip(
+                  label: Text(_crowdLabels[level]!),
+                  selected: _crowd == level,
+                  onSelected: (_) => setState(() => _crowd = level),
+                ),
+            ],
+          ),
+          const SizedBox(height: 32),
+          FilledButton.icon(
+            onPressed: _submitting ? null : _submit,
+            icon: _submitting
+                ? const SizedBox(
+              width: 18,
+              height: 18,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+                : const Icon(Icons.send),
+            label: const Text('Envoyer le signalement'),
+          ),
+        ],
+      ),
     );
   }
 }

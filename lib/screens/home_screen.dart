@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:buswatch_campus/data/bus_repository.dart';
 import 'package:buswatch_campus/models/bus_line.dart';
 import 'package:buswatch_campus/models/report_details.dart';
+import 'package:buswatch_campus/screens/add_report_screen.dart';
 import 'package:buswatch_campus/screens/line_detail_screen.dart';
 import 'package:buswatch_campus/widgets/bus_line_card.dart';
 import 'package:buswatch_campus/widgets/empty_state.dart';
@@ -94,9 +95,26 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
+  Future<void> _openAddReport() async {
+    FocusScope.of(context).unfocus();
+    final saved = await Navigator.of(context).push<bool>(
+      MaterialPageRoute<bool>(
+        builder: (_) => AddReportScreen(repository: widget.repository),
+      ),
+    );
+    if (saved == true && mounted) {
+      _load(showLoader: false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: _openAddReport,
+        icon: const Icon(Icons.add_circle_outline),
+        label: const Text('Signaler un bus'),
+      ),
       body: Column(
         children: [
           _HomeHeader(
@@ -179,8 +197,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: EmptyState(
                   icon: Icons.campaign_outlined,
                   title: 'Aucun signalement',
-                  message:
-                  'Les signalements des étudiants apparaîtront ici.',
+                  message: 'Les signalements des étudiants apparaîtront ici.',
                 ),
               )
             else
@@ -207,7 +224,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
           ],
-          const SliverToBoxAdapter(child: SizedBox(height: 24)),
+          // Extra space so the floating button never hides the last card.
+          const SliverToBoxAdapter(child: SizedBox(height: 96)),
         ],
       ),
     );

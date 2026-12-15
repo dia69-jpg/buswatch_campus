@@ -1,17 +1,22 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:buswatch_campus/data/bus_repository.dart';
-import 'package:buswatch_campus/data/sample_bus_repository.dart';
+import 'package:buswatch_campus/data/demo_seeder.dart';
+import 'package:buswatch_campus/data/sqlite_bus_repository.dart';
 import 'package:buswatch_campus/screens/home_screen.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // Opens the SQLite database and inserts the demo data (4 lines, stops and
+  // 3 reports) only if the tables are empty.
+  await DemoSeeder.seedIfEmpty();
   runApp(const BusWatchApp());
 }
 
 class BusWatchApp extends StatelessWidget {
   const BusWatchApp({super.key});
 
-  // TEMPORARY: sample data. Stage 4 replaces this by SqliteBusRepository.
-  static final BusRepository _repository = SampleBusRepository();
+  // Real local database (SQLite).
+  static final BusRepository _repository = SqliteBusRepository();
 
   @override
   Widget build(BuildContext context) {
